@@ -125,3 +125,5 @@ Esto paso porque perdi el primer certificado con el que firme la app que fue pub
 Como perdi ese certificado me va a tocar subir una nueva app al store.
 
 Se debe guardar el certificado muy bien de la app.
+
+El certificado de la app Ebookme se encuentra en el dropbox/Bambu Soluciones/Ebookme
