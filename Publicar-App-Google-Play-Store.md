@@ -1,7 +1,9 @@
 Se comenzo siguiendo la guia en :
 http://ionicframework.com/docs/guide/publishing.html
 
-1-  Correr este comando: 
+### 1-  Build Release
+
+Correr este comando: 
  ``` sudo cordova build --release android ```
 
 Se genera el 'unsigned package'
@@ -11,8 +13,10 @@ Built the following apk(s):
     /Users/cindymarin/Proyectos/Bamboo/ebookme/src/main/ionic/ebookme/platforms/android/build/outputs/apk/android-release-unsigned.apk
 
 ```
-     
-2.- Firmar el paquete, para esto necesitamos generar un private key.
+### 2- Firmar el paquete
+_Solo generar el private key si se sube la primer vez, si se esta actualizando un paquete que ya existe, utilizar el key generado al crearlo en el paso siguiente_
+
+Generar un private key:
 
 ``` 
 keytool -genkey -v -keystore ebookme-key-store.keystore -alias ebookme -keyalg RSA -keysize 2048 -validity 10000 
@@ -23,7 +27,7 @@ Donde ```ebookme-key-store.keystore``` es el nombre del certificado que se gener
 
 Se llenan las respuestas del cuestionario y se setea el la clave del keyStore:120884
 
-3.- Luego firmamos e paquete con sudo:
+### 3.- Firmar el paquete con sudo:
 
 ```
 sudo jarsigner -verbose -sigalg SHA1withRSA -digestalg SHA1 -keystore ebookme-key-store.keystore /Users/cindymarin/Proyectos/Bamboo/ebookme/src/main/ionic/ebookme/platforms/android/build/outputs/apk/android-release-unsigned.apk ebookme
@@ -31,34 +35,38 @@ sudo jarsigner -verbose -sigalg SHA1withRSA -digestalg SHA1 -keystore ebookme-ke
 
 Enter Passphrase for keystore: 120884
 
-4.- Se corre el siguiente comando para validar el paquete y generar un nuevo archivo con el nombre q se defina para subir al store:
+### 4.- Crear version final
+
+Se corre el siguiente comando para validar el paquete y generar un nuevo archivo con el nombre q se defina para subir al store:
 
 ```
 sudo ~/Library/Android/sdk/build-tools/23.0.2/zipalign -v 4 /Users/cindymarin/Proyectos/Bamboo/ebookme/src/main/ionic/ebookme/platforms/android/build/outputs/apk/android-release-unsigned.apk /Users/cindymarin/Proyectos/Bamboo/ebookme/src/main/ionic/ebookme/platforms/android/build/outputs/apk/EbookMe.apk 
 
 ```
 
-5.- Al tener el paquete generado, ahora hay que ir a google play developer console y registrarse con un correo gmail, para eso cree este correo:
+5- Google Play, registro y carga del paquete
+
+- Al tener el paquete generado, ahora hay que ir a google play developer console y registrarse con un correo gmail, para eso cree este correo:
 
 https://play.google.com/apps/publish/signup/
 catwizard.dev@gmail.com
 
-6.- Hacer click en ``Àdd new application```y seleccionar la opcion de subir un APK.
+- Hacer click en ``Àdd new application```y seleccionar la opcion de subir un APK.
 
-7.- Se elige la Alpha test, y se sube el APK generado en los pasos anteriores.
+- Se elige la Alpha test, y se sube el APK generado en los pasos anteriores.
 
-8.- Luego de subir el APK y crear la Alpha test, solo se puede llegar a publicar si completa toda la info en  STORE LINSTING.
+- Luego de subir el APK y crear la Alpha test, solo se puede llegar a publicar si completa toda la info en  STORE LINSTING.
 
 Donde hay  un formulario q solicita  todos  los  product details, se debe tener:
 
-- titulo de la app
-- descripcion corta
-- descripcion larga (para esto se debe tener en cuenta la info en ete link: https://support.google.com/googleplay/android-developer/answer/113474)
-- screenshots : se requieren al menos dos
+    - titulo de la app
+    - descripcion corta
+    - descripcion larga (para esto se debe tener en cuenta la info en ete link: https://support.google.com/googleplay/android-developer/answer/113474)
+   - screenshots : se requieren al menos dos
 este link tiene info sobre lo que significan las imagenes que requieren aqui:
 http://xayin.com/thisisatest.html
 
-9.- Se define el raiting respondiendo otros cuestionarios  y finalmente se rellena toda la info de Pricing and Distribution
+- Se define el raiting respondiendo otros cuestionarios  y finalmente se rellena toda la info de Pricing and Distribution
 
 
 ## Errores encontrados
