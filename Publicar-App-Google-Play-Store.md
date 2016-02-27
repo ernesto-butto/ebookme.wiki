@@ -44,7 +44,7 @@ sudo ~/Library/Android/sdk/build-tools/23.0.2/zipalign -v 4 /Users/cindymarin/Pr
 
 ```
 
-5- Google Play, registro y carga del paquete
+### 5- Google Play, registro y carga del paquete
 
 - Al tener el paquete generado, ahora hay que ir a google play developer console y registrarse con un correo gmail, para eso cree este correo:
 
