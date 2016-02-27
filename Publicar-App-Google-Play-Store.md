@@ -3,6 +3,12 @@ http://ionicframework.com/docs/guide/publishing.html
 
 ### 1-  Build Release
 
+Si se esta actualizando una aplicacion existente, ir a
+
+```config.xml``` y aumentar el numero en ```version```por ejemplo de version ```0.0.2```a ```0.0.3```
+
+luego 
+
 Correr este comando: 
  ``` sudo cordova build --release android ```
 
