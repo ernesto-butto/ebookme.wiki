@@ -13,7 +13,7 @@ Built the following apk(s):
     /Users/cindymarin/Proyectos/Bamboo/ebookme/src/main/ionic/ebookme/platforms/android/build/outputs/apk/android-release-unsigned.apk
 
 ```
-### 2- Firmar el paquete
+### 2- Firmar el paquete (saltar para actualizar un paquete)
 _Solo generar el private key si se sube la primer vez, si se esta actualizando un paquete que ya existe, utilizar el key generado al crearlo en el paso siguiente_
 
 Generar un private key:
