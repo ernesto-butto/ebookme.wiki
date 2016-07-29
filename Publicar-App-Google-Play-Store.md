@@ -1,3 +1,7 @@
+## Nueva guia super completa para sumar al contenido de este wiki
+
+http://tutorials.pluralsight.com/front-end-javascript/ionic-framework-a-definitive-10-000-word-guide#google-play-store
+
 Se comenzo siguiendo la guia en :
 http://ionicframework.com/docs/guide/publishing.html
 
